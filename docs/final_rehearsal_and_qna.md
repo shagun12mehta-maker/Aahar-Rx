@@ -27,6 +27,10 @@
 **Your Winning Answer:**
 > *"Our architecture decouples active salts from commercial brand names. India has over 100,000 brand names, but they map down to a finite set of chemical active pharmaceutical ingredients (APIs). Member 1’s OCR maps commercial brand names to active salts, which immediately inherit our core pharmacokinetic rules. Expanding from 8 to 80 drug classes simply requires populating our validated CSV schema, which our automated Python pipeline validates and converts into production JSON in seconds."*
 
+### Q6: "Who decides High-Risk, and who changes the dose?"
+**Your Winning Answer:**
+> *"The `High-Risk Clash` flag is **pre-defined in our deterministic clinical rule schema and formally verified and signed off by a reviewing doctor or registered clinical dietitian** (`clinical_sign_off: APPROVED`)—never guessed at runtime by a generative AI model. Only 4 narrow-therapeutic-index or high-impact classes (Levothyroxine, Iron hematinics, Fluoroquinolones, and Warfarin) carry `high_risk_clash: true`, preventing alert fatigue on moderate interactions. Most importantly, **Aahar-Rx never alters, skips, or adjusts any medication dosage**—when a High-Risk Clash is detected, the app surfaces the 'Consult Doctor Now' video call with the live Clash Report (shared only after separate DPDP consent), and **only the licensed consulting doctor adjusts a dose or changes a medicine**."*
+
 ---
 
 ## 2. Competition Rule 3 (Blind Review) Checklist for Member 2:

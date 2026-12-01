@@ -42,6 +42,23 @@ We request you to review the clinical summary table below, evaluate the pharmaco
 
 ---
 
+## High-Risk Clash Flag & Doctor Video Consult Confirmation (NEW)
+
+Please review and confirm which rules merit the **`High-Risk Clash`** flag (`high_risk_clash = true`), which immediately triggers the **"Consult Doctor Now (Video Call)"** pop-up and sends the live Food-Medicine Clash Report to the consulting physician.
+
+| Rule ID | Drug Class & Salts | Severity | Proposed High-Risk Clash Flag | One-Line Clinical Reason for Doctor | Doctor Confirmation |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **RULE-THY-001** | Levothyroxine Sodium | HIGH | **YES (`TRUE`)** | Persistent TSH elevation or >35% thyroxine loss requires physician TSH review before dose adjustments. | [ ] Confirmed High-Risk |
+| **RULE-IRO-002** | Ferrous Ascorbate / Sulphate / Fumarate | HIGH | **YES (`TRUE`)** | Up to 62% non-heme iron loss in antenatal or chronic anemia risks worsening hemoglobin unless timing/salt changes. | [ ] Confirmed High-Risk |
+| **RULE-ANT-003** | Ciprofloxacin / Levofloxacin / Ofloxacin / Norfloxacin | HIGH | **YES (`TRUE`)** | Dairy chelation halves peak antibiotic plasma levels and risks bacterial treatment failure. | [ ] Confirmed High-Risk |
+| **RULE-BLD-004** | Warfarin Sodium / Acenocoumarol | HIGH | **YES (`TRUE`)** | Sudden Vitamin K surges can collapse INR into sub-therapeutic range requiring clinician anticoagulation review. | [ ] Confirmed High-Risk |
+| **RULE-HTN-005** | Amlodipine / Nifedipine / Felodipine | MODERATE | **NO (`FALSE`)** | Spacing citrus juices by 4h–12h prevents CYP3A4 overload; escalate only if symptomatic hypotension occurs. | [ ] Confirmed Non-High-Risk |
+| **RULE-DIA-006** | Metformin Hydrochloride | MODERATE | **NO (`FALSE`)** | Standard dietary sugar moderation and mid-meal dosing buffer GI distress without urgent regimen change. | [ ] Confirmed Non-High-Risk |
+| **RULE-HYP-007** | Telmisartan / Losartan / Enalapril / Ramipril | MODERATE | **NO (`FALSE`)** | Moderate dietary K+ restriction controls serum potassium unless patient has chronic kidney disease. | [ ] Confirmed Non-High-Risk |
+| **RULE-LIP-008** | Atorvastatin / Simvastatin / Rosuvastatin | MODERATE | **NO (`FALSE`)** | Avoiding concentrated pomelo juice and deep-fried snacks maintains safe hepatic lipid clearance. | [ ] Confirmed Non-High-Risk |
+
+---
+
 ## Formal Clinical Attestation & Stamp Approval
 
 **Reviewer Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
@@ -52,7 +69,8 @@ We request you to review the clinical summary table below, evaluate the pharmaco
 ### Declaration:
 *"I confirm that I have reviewed the clinical logic, ICMR-NIN nutrient figures, pharmacological mechanisms, and dietary swap proposals established in the Aahar-Rx Clinical Dataset. The recommendations reflect established clinical science. The application operates strictly within the domain of educational timing and dietary adherence, and under no circumstances alters prescribed medical regimens."*
 
-**Clinical Status:** &nbsp;&nbsp; [ &nbsp; ] **APPROVED WITHOUT MODIFICATION** &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] **APPROVED WITH COMMENTS**
+**Clinical Status:** &nbsp;&nbsp; [ &nbsp; ] **APPROVED WITHOUT MODIFICATION** &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] **APPROVED WITH COMMENTS**  
+**High-Risk Clash Triage Status:** &nbsp;&nbsp; [ &nbsp; ] **CONFIRMED (RULE-THY-001, RULE-IRO-002, RULE-ANT-003, RULE-BLD-004 AS HIGH-RISK)**
 
 **Comments / Feedback:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  

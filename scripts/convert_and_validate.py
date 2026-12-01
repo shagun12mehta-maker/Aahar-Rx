@@ -17,6 +17,8 @@ REQUIRED_FIELDS = [
     "interfering_nutrients",
     "culprit_indian_foods",
     "severity",
+    "high_risk_clash",
+    "high_risk_reason",
     "interaction_type",
     "safe_before_gap_hrs",
     "safe_after_gap_hrs",
@@ -29,7 +31,9 @@ REQUIRED_FIELDS = [
     "reviewer_status"
 ]
 
-def validate_and_convert(csv_path: str, json_out_path: str):
+VALID_SEVERITIES = {"HIGH", "MODERATE", "LOW"}
+
+def validate_and_convert(csv_path: str, json_out_path: str, write_output: bool = True):
     if not os.path.exists(csv_path):
         print(f"[ERROR] CSV file not found at: {csv_path}")
         return False
@@ -79,10 +83,17 @@ def validate_and_convert(csv_path: str, json_out_path: str):
                 ref_id = parts[1] if len(parts) > 1 else c
                 citations_list.append({"source": source_name, "reference_id": ref_id})
 
-            severity = row.get("severity", "MODERATE").strip().upper()
+            severity = row.get("severity", "").strip().upper()
+            if severity not in VALID_SEVERITIES:
+                errors.append(f"Row {row_idx} ({rule_id}): Invalid severity '{severity}' (expected {sorted(VALID_SEVERITIES)})")
+
             high_risk_raw = row.get("high_risk_clash", "").strip().upper()
-            high_risk_clash = high_risk_raw in {"TRUE", "1", "YES"} if high_risk_raw else (severity == "HIGH")
+            if high_risk_raw not in {"TRUE", "FALSE"}:
+                errors.append(f"Row {row_idx} ({rule_id}): high_risk_clash must be TRUE or FALSE, got '{high_risk_raw}'")
+            high_risk_clash = high_risk_raw == "TRUE"
             high_risk_reason = row.get("high_risk_reason", "").strip()
+            if high_risk_clash and not high_risk_reason:
+                errors.append(f"Row {row_idx} ({rule_id}): high_risk_reason is required when high_risk_clash is TRUE")
 
             record = {
                 "rule_id": rule_id,
@@ -124,11 +135,13 @@ def validate_and_convert(csv_path: str, json_out_path: str):
             print(f"  - {err}")
         return False
 
-    with open(json_out_path, mode="w", encoding="utf-8") as out:
-        json.dump(records, out, indent=2, ensure_ascii=False)
-
-    print(f"[SUCCESS] Validated {len(records)} clinical rules successfully!")
-    print(f"Generated clean export at: {json_out_path}")
+    if write_output:
+        with open(json_out_path, mode="w", encoding="utf-8") as out:
+            json.dump(records, out, indent=2, ensure_ascii=False)
+        print(f"[SUCCESS] Validated {len(records)} clinical rules successfully!")
+        print(f"Generated clean export at: {json_out_path}")
+    else:
+        print(f"[SUCCESS] Validated {len(records)} CSV clinical rules successfully (dry-run, no overwrite).")
     return True
 
 if __name__ == "__main__":
@@ -144,6 +157,7 @@ if __name__ == "__main__":
         default_csv = os.path.join(current_dir, "clinical_rules.csv")
         default_json = os.path.join(current_dir, "verified_rules.json")
 
-    success = validate_and_convert(default_csv, default_json)
+    write_out = "--validate-only" not in sys.argv[1:]
+    success = validate_and_convert(default_csv, default_json, write_output=write_out)
     if not success:
         sys.exit(1)

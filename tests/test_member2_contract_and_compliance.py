@@ -146,3 +146,46 @@ def test_anveshan_rule3_strict_anonymity_across_project() -> None:
     readme_text = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8", errors="ignore").lower()
     for pat in forbidden_patterns:
         assert not re.search(pat, readme_text), f"Anonymity violation ({pat}) in README.md"
+
+
+@pytest.mark.parametrize(
+    ("salt", "foods", "expected_rule_id", "expected_high_risk"),
+    [
+        ("Levothyroxine Sodium", ["Morning Masala Chai with Milk"], "RULE-THY-001", True),
+        ("Ferrous Ascorbate", ["Masala Chai", "Palak Paneer"], "RULE-IRO-002", True),
+        ("Ciprofloxacin", ["Chaas / Buttermilk"], "RULE-ANT-003", True),
+        ("Warfarin Sodium", ["Sarson ka Saag"], "RULE-BLD-004", True),
+        ("Amlodipine", ["Mosambi (Sweet Lime) Juice"], "RULE-HTN-005", False),
+        ("Metformin Hydrochloride", ["Gulab Jamun"], "RULE-DIA-006", False),
+        ("Telmisartan", ["Sendha Namak (Low Sodium Salt)"], "RULE-HYP-007", False),
+        ("Atorvastatin", ["Pomelo juice"], "RULE-LIP-008", False),
+    ],
+)
+def test_high_risk_clash_gating_no_false_alarms_none_missed(
+    salt: str,
+    foods: list[str],
+    expected_rule_id: str,
+    expected_high_risk: bool,
+) -> None:
+    """Verify Consult Doctor Now (high_risk_clash) triggers ONLY on genuine High-Risk scenarios."""
+    from app.services.conflict_engine import ConflictEngine
+
+    engine = ConflictEngine(str(DATA_DIR / "verified_rules.json"))
+    conflicts = engine.evaluate_conflicts(salt, foods)
+    assert len(conflicts) >= 1
+    matched = next((c for c in conflicts if c.rule_id == expected_rule_id), None)
+    assert matched is not None
+    assert matched.high_risk_clash is expected_high_risk
+    assert matched.high_risk_reason
+
+
+def test_member2_rules_have_high_risk_fields_and_doctor_signoff() -> None:
+    raw_rules = load_member2_verified_rules(DATA_DIR / "verified_rules.json")
+    high_risk_ids = {r["rule_id"] for r in raw_rules if r.get("high_risk_clash")}
+    assert high_risk_ids == {"RULE-THY-001", "RULE-IRO-002", "RULE-ANT-003", "RULE-BLD-004"}
+    for rule in raw_rules:
+        assert rule["severity"] in {"HIGH", "MODERATE", "LOW"}
+        assert isinstance(rule["high_risk_clash"], bool)
+        assert isinstance(rule.get("high_risk_reason"), str) and rule["high_risk_reason"].strip()
+        assert rule["clinical_sign_off"]["reviewed"] is True
+        assert rule["clinical_sign_off"]["status"] == "APPROVED"
