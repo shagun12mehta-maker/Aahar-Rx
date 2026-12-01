@@ -31,6 +31,20 @@ Unlike a generic AI chatbot that only gives static text advice and risks halluci
 
 ---
 
+## App Preview
+
+<div align="center">
+
+| Smart Scan & Confirmation | Pharmacokinetic Absorption Curve |
+| :---: | :---: |
+| <img src="reports/screenshots/01_scan_en_desktop.png" alt="Aahar-Rx Smart Scan Screen" width="420" /> | <img src="reports/screenshots/04_absorption_curve_desktop.png" alt="Aahar-Rx Absorption Curve" width="420" /> |
+| **Instant Doctor Video Consult (High-Risk Clash)** | **Digital Medicine Box & Auto-Refill** |
+| <img src="reports/screenshots/07_consult_doctor_popup.png" alt="Consult Doctor Now Pop-up" width="420" /> | <img src="reports/screenshots/08_medicine_box_desktop.png" alt="Digital Medicine Box Screen" width="420" /> |
+
+</div>
+
+---
+
 ## System Architecture
 
 ```mermaid
